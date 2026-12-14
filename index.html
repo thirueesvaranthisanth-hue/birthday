@@ -322,7 +322,7 @@ section.sec{padding:80px 5vw 70px}
  <div class="stage">
   <div class="portrait">
    <div class="glow"></div>
-   <img src="assets/hero.jpg" alt="Thilaks in a pink dress, sitting in a garden">
+   <img src="hero.jpg" alt="Thilaks in a pink dress, sitting in a garden">
    <div class="special">Special Day…<small>Special Person…</small>
     <svg class="sw i" viewBox="0 0 160 30" style="height:26px"><use href="#i-swoosh"/></svg></div>
    <div class="sign"><div class="board"><span>Thilaks ♡</span></div></div>
@@ -427,7 +427,7 @@ const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* photos */
-const N=76,photos=[];for(let i=1;i<=N;i++)photos.push('assets/memory-'+String(i).padStart(2,'0')+'.jpeg');
+const N=76,photos=[];for(let i=1;i<=N;i++)photos.push('memory-'+String(i).padStart(2,'0')+'.jpeg');
 const gallery=$('#gallery'),moreBtn=$('#more');let shown=0;const STEP=16;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 function addTiles(){const end=Math.min(shown+STEP,N);for(let i=shown;i<end;i++){const b=document.createElement('button');b.className='tile';b.setAttribute('aria-label','Open photo '+(i+1));const im=new Image();im.src=photos[i];im.alt='Memory '+(i+1);im.loading='lazy';b.appendChild(im);b.onclick=()=>openV(i);gallery.appendChild(b);io.observe(b)}shown=end;if(shown>=N)moreBtn.parentNode.style.display='none'}
@@ -515,3 +515,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('#music'))$('#vol').c
 </script>
 </body>
 </html>
+
